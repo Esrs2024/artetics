@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Artetics — Revestimento de fachadas com sistema ETICS (capoto). Isolamento térmico, acabamento duradouro e trabalhadores certificados." />
+    <link rel="icon" href="data:," />
+    <title>Artetics — Revestimento de Fachadas · Sistema ETICS (Capoto)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf8f4;
+        --bg-alt: #f1ece3;
+        --surface: #ffffff;
+        --ink: #23201b;
+        --ink-soft: #5c564c;
+        --line: #ddd5c6;
+        --bronze: #9a7b4f;
+        --bronze-dark: #7d6238;
+        --hero-shade: rgba(18, 16, 12, 0.52);
+        --shadow: 0 18px 50px rgba(35, 32, 27, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16140f;
+          --bg-alt: #1e1b15;
+          --surface: #211e17;
+          --ink: #efe9dc;
+          --ink-soft: #b6ae9d;
+          --line: #3a352a;
+          --bronze: #c2a06b;
+          --bronze-dark: #d3b47e;
+          --hero-shade: rgba(10, 9, 6, 0.62);
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Jost", "Segoe UI", sans-serif;
+        font-weight: 300;
+        font-size: 1.05rem;
+        line-height: 1.65;
+      }
+      img { display: block; max-width: 100%; }
+      .hero img.hero-photo, .split img, .duo img, .gallery img { background: var(--bg-alt); }
+      a { color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      .wrap { width: min(1240px, 100% - 3rem); margin-inline: auto; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: 0.85rem 0;
+      }
+      .brand {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.9rem; font-weight: 600; letter-spacing: 0.14em;
+        text-decoration: none; text-transform: uppercase; line-height: 1;
+      }
+      .brand span { color: var(--bronze); }
+      .nav-links { display: flex; align-items: center; gap: 2rem; }
+      .nav-links a {
+        text-decoration: none; font-size: 0.92rem; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--ink-soft);
+        padding: 0.55rem 0.1rem; min-height: 2.25rem; display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--ink); }
+      .nav-links a.btn-solid { color: #fff; }
+      .nav-links a.btn-solid:hover { color: #fff; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        padding: 0.8rem 1.7rem; min-height: 3rem;
+        font-family: "Jost", sans-serif; font-size: 0.95rem; font-weight: 400;
+        letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+        border: 1px solid var(--bronze); cursor: pointer; white-space: nowrap;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .btn-solid { background: var(--bronze); color: #fff; }
+      .btn-solid:hover { background: var(--bronze-dark); border-color: var(--bronze-dark); }
+      .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.75); }
+      .btn-ghost:hover { background: rgba(255,255,255,0.14); }
+      .btn-outline { background: transparent; color: var(--ink); border-color: var(--bronze); }
+      .btn-outline:hover { background: var(--bronze); color: #fff; }
+      .nav .btn { padding: 0.55rem 1.2rem; min-height: 2.6rem; }
+      @media (max-width: 760px) {
+        .nav-links a:not(.btn) { display: none; }
+        .brand { font-size: 1.45rem; }
+        .nav .btn { padding: 0.5rem 0.85rem; font-size: 0.82rem; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; }
+      .hero img.hero-photo { width: 100%; height: min(86vh, 780px); object-fit: cover; }
+      .hero-shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, var(--hero-shade) 0%, rgba(0,0,0,0.12) 55%, rgba(0,0,0,0.05) 100%);
+        display: flex; align-items: flex-end;
+      }
+      .hero-content { padding-bottom: 3.4rem; color: #fff; }
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: clamp(2.4rem, 5.4vw, 4.3rem);
+        line-height: 1.08; margin: 0 0 1rem; max-width: 15ch;
+      }
+      .hero p { font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 52ch; margin: 0 0 2rem; font-weight: 300; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 5.2rem 0; }
+      section.alt { background: var(--bg-alt); }
+      h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12;
+        margin: 0 0 1.1rem;
+      }
+      .rule { width: 64px; height: 2px; background: var(--bronze); margin: 0 0 1.6rem; }
+      .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 62ch; margin: 0; }
+
+      .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.2rem; align-items: center; }
+      .split img { width: 100%; height: 100%; max-height: 560px; object-fit: cover; box-shadow: var(--shadow); }
+      @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; margin-top: 3rem; }
+      @media (max-width: 860px) { .features { grid-template-columns: 1fr; } }
+      .feature { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+      .feature .num {
+        font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.6rem; color: var(--bronze); display: block; margin-bottom: 0.4rem;
+      }
+      .feature h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.45rem; margin: 0 0 0.5rem; }
+      .feature p { margin: 0; color: var(--ink-soft); }
+
+      .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem 2.6rem; margin-top: 2.6rem; }
+      @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+      .step { display: flex; gap: 1.1rem; align-items: flex-start; }
+      .step .n {
+        flex: 0 0 auto; width: 2.6rem; height: 2.6rem; border: 1px solid var(--bronze);
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.25rem; color: var(--bronze-dark);
+      }
+      .step h3 { margin: 0.15rem 0 0.3rem; font-size: 1.08rem; font-weight: 500; letter-spacing: 0.04em; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+
+      .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 3rem; }
+      @media (max-width: 700px) { .duo { grid-template-columns: 1fr; } }
+      .duo figure { margin: 0; }
+      .duo img { width: 100%; height: 380px; object-fit: cover; }
+      figcaption { font-size: 0.9rem; color: var(--ink-soft); padding-top: 0.55rem; letter-spacing: 0.03em; }
+
+      /* ---------- Gallery ---------- */
+      .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; margin-top: 2.6rem; }
+      @media (max-width: 700px) { .gallery { grid-template-columns: 1fr; } }
+      .gallery figure { margin: 0; }
+      .gallery button.thumb {
+        padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%;
+      }
+      .gallery img { width: 100%; height: 420px; object-fit: cover; transition: transform 0.5s ease; }
+      .gallery .wide { grid-column: 1 / -1; }
+      .gallery .wide img { height: 520px; }
+      @media (max-width: 700px) { .gallery img, .gallery .wide img { height: 300px; } }
+
+      /* ---------- Contact ---------- */
+      .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
+      @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+      .contact-item { border-top: 1px solid var(--line); padding: 1.2rem 0; }
+      .contact-item .label { font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze-dark); display: block; margin-bottom: 0.3rem; }
+      .contact-item a { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.6rem; font-weight: 600; text-decoration: none; display: inline-block; padding: 0.3rem 0; min-height: 2.25rem; }
+      .contact-item a:hover { color: var(--bronze-dark); }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+
+      footer { border-top: 1px solid var(--line); padding: 2rem 0 2.4rem; }
+      .foot { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; align-items: baseline; color: var(--ink-soft); font-size: 0.95rem; }
+      .foot .brand { font-size: 1.35rem; color: var(--ink); }
+
+      /* ---------- Lightbox ---------- */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 80; display: none;
+        background: rgba(10, 9, 7, 0.94); align-items: center; justify-content: center; padding: 1.2rem;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 100%; max-height: 88vh; object-fit: contain; box-shadow: var(--shadow); }
+      .lightbox .close {
+        position: absolute; top: 1rem; right: 1rem; width: 3rem; height: 3rem;
+        background: transparent; border: 1px solid rgba(255,255,255,0.5); border-radius: 50%;
+        color: #fff; font-size: 1.3rem; cursor: pointer; line-height: 1;
+      }
+      .lightbox .cap { position: absolute; bottom: 1.2rem; left: 0; right: 0; text-align: center; color: #e8e2d4; font-size: 0.95rem; padding: 0 1rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#inicio">Arte<span>tics</span></a>
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#sistema">O Sistema</a>
+          <a href="#obras">Obras</a>
+          <a href="#contactos">Contactos</a>
+          <a class="btn btn-solid" href="mailto:artetics.hptts@gmail.com?subject=Pedido%20de%20or%C3%A7amento%20%E2%80%94%20Artetics">Pedir Orçamento</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- Hero -->
+      <div class="hero">
+        <img class="hero-photo" src="images/img-001.jpg" alt="Moradia concluída com fachada branca revestida em sistema ETICS, estores escuros, ripado de madeira e relvado verde" />
+        <div class="hero-shade">
+          <div class="wrap hero-content">
+            <h1>Revestimento de fachadas com sistema ETICS</h1>
+            <p>Especialistas em capoto: isolamento térmico exterior, conforto em todas as estações e fachadas protegidas durante décadas.</p>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="mailto:artetics.hptts@gmail.com?subject=Pedido%20de%20or%C3%A7amento%20%E2%80%94%20Artetics">Pedir Orçamento</a>
+              <a class="btn btn-ghost" href="#obras">Ver Obras</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sobre -->
+      <section id="sobre">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <h2>Especialistas no sistema capoto</h2>
+              <div class="rule"></div>
+              <p class="lead">A Artetics dedica-se ao revestimento de fachadas com o sistema ETICS, conhecido em Portugal como capoto. Aplicamos cada camada com rigor — do isolamento ao acabamento final — para que a sua casa ganhe conforto, poupe energia e mantenha um aspeto impecável ano após ano.</p>
+              <p class="lead" style="margin-top:1rem;">É um trabalho de precisão, feito por quem domina o sistema. É aí que marcamos a diferença.</p>
+            </div>
+            <img src="images/img-002.jpg" width="2048" height="1536" alt="Moradia concluída com fachada branca em capoto, grandes vãos envidraçados e piscina" / loading="lazy">
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <span class="num">01</span>
+              <h3>Isolamento térmico</h3>
+              <p>O capoto reduz as perdas de calor no inverno e o sobreaquecimento no verão. A casa fica mais confortável e a fatura de energia mais baixa.</p>
+            </div>
+            <div class="feature">
+              <span class="num">02</span>
+              <h3>Acabamento duradouro</h3>
+              <p>Revestimentos resistentes às intempéries, sem fissuras nem manchas, que protegem a fachada e valorizam o imóvel.</p>
+            </div>
+            <div class="feature">
+              <span class="num">03</span>
+              <h3>Trabalhadores certificados</h3>
+              <p>Equipas formadas e certificadas na aplicação do sistema ETICS, com controlo de qualidade em cada fase da obra.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- O Sistema -->
+      <section class="alt" id="sistema">
+        <div class="wrap">
+          <h2>Como aplicamos o capoto</h2>
+          <div class="rule"></div>
+          <p class="lead">O sistema ETICS reveste a fachada pelo exterior com placas de isolamento e um acabamento contínuo. Cada etapa é executada na ordem certa e sem atalhos.</p>
+
+          <div class="steps">
+            <div class="step">
+              <span class="n">1</span>
+              <div>
+                <h3>Preparação da fachada</h3>
+                <p>Limpeza e regularização do suporte para garantir a aderência de todo o sistema.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="n">2</span>
+              <div>
+                <h3>Colagem e fixação das placas</h3>
+                <p>As placas de isolamento são coladas e fixadas mecanicamente à fachada, sem pontes térmicas.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="n">3</span>
+              <div>
+                <h3>Rede e camada de base</h3>
+                <p>Argamassa armada com rede de fibra de vidro, que dá resistência e impede fissuras.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="n">4</span>
+              <div>
+                <h3>Primário e acabamento final</h3>
+                <p>O revestimento final, na cor e textura escolhidas, com o aspeto limpo que se vê nas nossas obras.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="duo">
+            <figure>
+              <img src="images/img-003.jpg" width="1600" height="1200" alt="Placas de isolamento ETICS já fixadas à fachada, com os pontos de fixação bem visíveis" / loading="lazy">
+              <figcaption>Fixação das placas de isolamento — sistema ETICS em curso</figcaption>
+            </figure>
+            <figure>
+              <img src="images/img-004.jpg" width="1600" height="1200" alt="Fachada com placas de isolamento aplicadas junto à pérgola de betão" / loading="lazy">
+              <figcaption>Aplicação do isolamento junto à pérgola</figcaption>
+            </figure>
+          </div>
+
+          <div class="duo">
+            <figure>
+              <img src="images/img-005.jpg" width="1600" height="1200" alt="Placas de isolamento ETICS aplicadas nas fachadas do pátio, junto às escadas da piscina em construção" / loading="lazy">
+              <figcaption>Isolamento aplicado no pátio da piscina</figcaption>
+            </figure>
+            <figure>
+              <img src="images/img-006.jpg" width="1600" height="1200" alt="Esquina de moradia com placas de isolamento ETICS e andaime montado para a aplicação" / loading="lazy">
+              <figcaption>Isolamento em esquina, com andaime</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Obras -->
+      <section id="obras">
+        <div class="wrap">
+          <h2>Obras</h2>
+          <div class="rule"></div>
+          <p class="lead">Do isolamento ao acabamento final: moradias revestidas pela Artetics com o sistema ETICS. Toque numa fotografia para a ver em tamanho grande.</p>
+
+          <div class="gallery">
+            <figure class="wide">
+              <button class="thumb" type="button" data-cap="Moradia concluída — vista da rua">
+                <img src="images/img-007.jpg" width="1600" height="1200" alt="Moradia concluída vista da rua, com fachada branca, revestimento de madeira e vedação" / loading="lazy">
+              </button>
+              <figcaption>Moradia concluída — vista da rua</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Detalhe de revestimento imitação madeira e pérgola">
+                <img src="images/img-008.jpg" width="2048" height="1536" alt="Parede com revestimento imitação madeira e pérgola escura com sombras sobre o caminho" / loading="lazy">
+              </button>
+              <figcaption>Detalhe de revestimento imitação madeira e pérgola</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Fachada concluída — estores e revestimento de madeira">
+                <img src="images/img-009.jpg" width="1600" height="1200" alt="Fachada concluída em branco e cinzento, com estores escuros e revestimento imitação madeira" / loading="lazy">
+              </button>
+              <figcaption>Fachada concluída — estores e revestimento de madeira</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Esquina concluída — branco e madeira">
+                <img src="images/img-010.jpg" width="2048" height="1536" alt="Esquina de moradia concluída combinando fachada branca e revestimento imitação madeira" / loading="lazy">
+              </button>
+              <figcaption>Esquina concluída — branco e madeira</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Detalhe de janela e acabamentos">
+                <img src="images/img-011.jpg" width="2048" height="1536" alt="Detalhe de janela de caixilho escuro com reflexo de pinheiros e aplique de parede" / loading="lazy">
+              </button>
+              <figcaption>Detalhe de janela e acabamentos</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Fachada concluída — branco com estore enrolável">
+                <img src="images/img-012.jpg" width="1600" height="1200" alt="Fachada concluída em branco, com janela de caixilho escuro e estore enrolável" / loading="lazy">
+              </button>
+              <figcaption>Fachada concluída — branco com estore enrolável</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Capoto em curso — grandes vãos de janela">
+                <img src="images/img-013.jpg" width="1600" height="1200" alt="Fachada com placas de isolamento ETICS e pontos de fixação, com grandes vãos de janela em tijolo visto" / loading="lazy">
+              </button>
+              <figcaption>Capoto em curso — grandes vãos de janela</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Capoto em curso — andaimes e aplicação das placas">
+                <img src="images/img-014.jpg" width="1600" height="1200" alt="Fachada com placas de isolamento ETICS, andaimes e tubos, durante a aplicação do sistema" / loading="lazy">
+              </button>
+              <figcaption>Capoto em curso — andaimes e aplicação das placas</figcaption>
+            </figure>
+            <figure class="wide">
+              <button class="thumb" type="button" data-cap="Obra em curso — isolamento e andaime">
+                <img src="images/img-015.jpg" width="1600" height="1200" alt="Moradia em obra com placas de isolamento brancas, andaime e palete de sacos de argamassa" / loading="lazy">
+              </button>
+              <figcaption>Obra em curso — isolamento e andaime</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Camada de base sob a pérgola">
+                <img src="images/img-016.jpg" width="1600" height="1200" alt="Parede com camada de base cinzenta sob a pérgola de betão, com as sombras das vigas projetadas na fachada" / loading="lazy">
+              </button>
+              <figcaption>Camada de base sob a pérgola</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Camada de base — fachada em preparação">
+                <img src="images/img-017.jpg" width="1600" height="1200" alt="Fachada em camada de base cinzenta, com betoneira e carrinha de obra ao fundo" / loading="lazy">
+              </button>
+              <figcaption>Camada de base — fachada em preparação</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Detalhe — lâminas verticais da pérgola">
+                <img src="images/img-018.jpg" width="1200" height="1600" alt="Muro com lâminas verticais de betão junto à pérgola, ainda em fase de obra" / loading="lazy">
+              </button>
+              <figcaption>Detalhe — lâminas verticais da pérgola</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="A nossa equipa em obra">
+                <img src="images/img-019.jpg" width="1600" height="1200" alt="Dois trabalhadores da Artetics, de costas, a trabalhar na fachada em obra" / loading="lazy">
+              </button>
+              <figcaption>A nossa equipa em obra</figcaption>
+            </figure>
+            <figure>
+              <button class="thumb" type="button" data-cap="Estrutura de moradia de dois pisos — projetos de maior dimensão">
+                <img src="images/img-020.jpg" width="1600" height="1200" alt="Moradia de dois pisos em estrutura de betão, com oliveira em primeiro plano" / loading="lazy">
+              </button>
+              <figcaption>Estrutura de moradia de dois pisos — projetos de maior dimensão</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contactos -->
+      <section class="alt" id="contactos">
+        <div class="wrap">
+          <div class="contact-grid">
+            <div>
+              <h2>Fale connosco</h2>
+              <div class="rule"></div>
+              <p class="lead">Peça um orçamento sem compromisso para o revestimento da sua fachada. Respondemos com uma proposta clara, sem letras pequenas.</p>
+              <div class="contact-actions">
+                <a class="btn btn-solid" href="mailto:artetics.hptts@gmail.com?subject=Pedido%20de%20or%C3%A7amento%20%E2%80%94%20Artetics">Pedir Orçamento por Email</a>
+                <a class="btn btn-outline" href="https://wa.me/351933168270?text=Ol%C3%A1%2C%20quero%20pedir%20um%20or%C3%A7amento%20para%20revestimento%20de%20fachada%20(capoto)." target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+            <div>
+              <div class="contact-item">
+                <span class="label">Telefone / WhatsApp</span>
+                <a href="tel:+351933168270">+351 933 168 270</a>
+              </div>
+              <div class="contact-item">
+                <span class="label">Email</span>
+                <a href="mailto:artetics.hptts@gmail.com">artetics.hptts@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span class="brand">Arte<span style="color:var(--bronze)">tics</span></span>
+        <span>Revestimento de fachadas · Sistema ETICS (capoto)</span>
+        <span>© 2026 Artetics. Todos os direitos reservados.</span>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ampliada">
+      <button class="close" id="lbClose" type="button" aria-label="Fechar">×</button>
+      <img id="lbImg" alt="" / loading="lazy">
+      <div class="cap" id="lbCap"></div>
+    </div>
+
+    <script>
+      (function () {
+        var lb = document.getElementById("lightbox");
+        var lbImg = document.getElementById("lbImg");
+        var lbCap = document.getElementById("lbCap");
+        var closeBtn = document.getElementById("lbClose");
+        function open(img, cap) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = cap || img.alt;
+          lb.classList.add("open");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+        function close() {
+          lb.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+        var thumbs = document.querySelectorAll(".gallery button.thumb");
+        for (var i = 0; i < thumbs.length; i++) {
+          thumbs[i].addEventListener("click", function () {
+            var img = this.querySelector("img");
+            open(img, this.getAttribute("data-cap"));
+          });
+        }
+        closeBtn.addEventListener("click", close);
+        lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      })();
+    </script>
+  </body>
+</html>
