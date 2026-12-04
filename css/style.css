@@ -119,6 +119,12 @@
     .service-row p{color:var(--muted);line-height:1.7;margin:0;font-size:clamp(.98rem,1.4vw,1.08rem)}
     @media(max-width:720px){ .service-row{grid-template-columns:52px 1fr} .service-row p{grid-column:2} }
 
+    /* ---------- Certificação ---------- */
+    .cert-figure{margin:0 auto;max-width:880px}
+    .cert-figure a{display:block;border:1px solid var(--line);box-shadow:0 24px 60px rgba(43,41,37,.14)}
+    .cert-figure img{width:100%;height:auto}
+    .cert-figure figcaption{margin-top:18px;text-align:center;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
     /* ---------- Contact ---------- */
     .contact-band{background:var(--paper-2)}
     .contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,7vw,110px);max-width:1360px;margin:0 auto;padding:clamp(84px,12vw,150px) clamp(20px,6vw,90px)}
